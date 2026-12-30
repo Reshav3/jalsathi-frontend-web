@@ -1,17 +1,15 @@
-<!-- BEGIN:nextjs-agent-rules -->
+﻿# AGENTS.md — JalSathi Web (`jalsathi-web`)
 
-## This is NOT the Next.js you know
+## Stack & Ports
+- Frontend: Next.js App Router, TypeScript, Tailwind CSS, React Hook Form, `class-validator`
+- Dev server: `http://localhost:3011` (`npm run dev`)
+- Backend API: NestJS at `http://localhost:3000/api/v1` (configured via `NEXT_PUBLIC_API_URL` in `.env.local`)
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Auth & Shared UI
+- Routes: `/login`, `/register`, `/forget-password`
+- Shared layout: `components/auth/PortalShell.tsx`
+- Reusable inputs: `components/form-field.tsx` (keep `aria-invalid`, `aria-describedby`, and `rightSlot` intact)
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+## Checks Before Finishing
+- Run `npx tsc --noEmit` and `npm run lint`
+- Do not leave merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`) in any file
