@@ -1,28 +1,19 @@
-import { IsEmail, IsNotEmpty, IsString, Matches, MinLength } from 'class-validator';
-import { Match } from '../match.decorator';
+import { IsEmail, IsNotEmpty, Matches, MinLength } from "class-validator";
+import { Match } from "../match.decorator";
 
 export class RegisterDto {
-  @IsString()
-  @IsNotEmpty({ message: 'Name is required' })
-  name!: string;
+  @IsNotEmpty({ message: "Enter your full name." })
+  name = "";
 
-  @IsEmail({}, { message: 'Please enter a valid email' })
-  email!: string;
+  @IsEmail({}, { message: "Enter a valid email address." })
+  email = "";
 
-  @IsString()
-  @IsNotEmpty({ message: 'Username is required' })
-  username!: string;
-
-  @IsString()
-  @MinLength(8, { message: 'Password must be at least 8 characters' })
-  password!: string;
-
-  @IsString()
-  @Match('password', { message: 'Passwords do not match' })
-  confirmPassword!: string;
-
-  @Matches(/^9\d{9}$/, {
-    message: 'Enter a 10-digit Nepali mobile number starting with 9',
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d)/, {
+    message: "Use at least one letter and one number.",
   })
-  phoneNumber!: string;
+  @MinLength(8, { message: "Use at least 8 characters." })
+  password = "";
+
+  @Match("password", { message: "Passwords don't match." })
+  confirmPassword = "";
 }
